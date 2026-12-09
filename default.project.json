@@ -9,6 +9,24 @@
       },
       "Packages": {
         "$path": "Packages"
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "SyncData": {
+          "$className": "RemoteEvent"
+        },
+        "Fire": {
+          "$className": "RemoteEvent"
+        },
+        "Reload": {
+          "$className": "RemoteEvent"
+        },
+        "ClientLoaded": {
+          "$className": "RemoteEvent"
+        },
+        "SwitchFiringMode": {
+          "$className": "RemoteEvent"
+        }
       }
     },
 
