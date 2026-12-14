@@ -382,6 +382,20 @@ function Gun.disabled(self: Gun)
 	self.isAiming = false
 end
 
+function Gun.syncAmmo(self: Gun, id: string, ammoInMag: number, reserveAmmo: number)
+	-- checks if the gun still exists
+	if id ~= self.gunState.id then
+		return
+	end
+	-- while firing, the client is ahead of the server so it waits for the next sync
+	if self.instanceState == "firing" then
+		return
+	end
+
+	self.gunState.ammoInMag = ammoInMag
+	self.gunState.reserveAmmo = reserveAmmo
+end
+
 function Gun.destroy(self: Gun)
 	if self.destroyed then
 		return

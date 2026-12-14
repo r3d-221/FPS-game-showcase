@@ -16,6 +16,7 @@ local Gun = require(Client.Instances.Gun)
 local PlayerManager = require(Client.PlayerManager)
 
 local Equip = ReplicatedStorage.Remotes.Equip
+local AmmoSync = ReplicatedStorage.Remotes.AmmoSync
 
 -- Types
 type GunSlot = Types.GunSlot
@@ -153,6 +154,12 @@ function GunController.onStart()
 			unequip()
 		end
 		equipDefault()
+	end)
+
+	AmmoSync.OnClientEvent:Connect(function(id: string, ammoInMag: number, reserveAmmo: number)
+		if current then
+			Gun.syncAmmo(current, id, ammoInMag, reserveAmmo)
+		end
 	end)
 
 	player.CharacterRemoving:Connect(unequip)

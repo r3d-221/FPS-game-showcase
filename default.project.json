@@ -18,6 +18,9 @@
         "Fire": {
           "$className": "RemoteEvent"
         },
+        "AmmoSync": {
+          "$className": "RemoteEvent"
+        },
         "Reload": {
           "$className": "RemoteEvent"
         },
