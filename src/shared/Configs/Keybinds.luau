@@ -1,18 +1,21 @@
 --!strict
 
-export type ActionName = "Fire" | "Reload" | "Sprint"
+export type ActionName = "Fire" | "Reload" | "Sprint" | "SwapToPrimary" | "SwapToSecondary"
 export type Device = "keyboard" | "gamepad"
 export type Binding = { keyboard: Enum.KeyCode, gamepad: Enum.KeyCode }
 
+-- check the gamepad keys
 local DEFAULTS: { [ActionName]: Binding } = {
 	Fire = { keyboard = Enum.KeyCode.MouseLeftButton, gamepad = Enum.KeyCode.ButtonR2 },
 	Reload = { keyboard = Enum.KeyCode.R, gamepad = Enum.KeyCode.ButtonB },
 	Sprint = { keyboard = Enum.KeyCode.LeftShift, gamepad = Enum.KeyCode.ButtonY },
+	SwapToPrimary = { keyboard = Enum.KeyCode.One, gamepad = Enum.KeyCode.ButtonL1 },
+	SwapToSecondary = { keyboard = Enum.KeyCode.Two, gamepad = Enum.KeyCode.ButtonL2 },
 }
 
 local Keybinds = {}
 
-Keybinds.ACTIONS = { "Fire", "Reload", "Sprint" } :: { ActionName }
+Keybinds.ACTIONS = { "Fire", "Reload", "Sprint", "SwapToPrimary", "SwapToSecondary" } :: { ActionName }
 Keybinds.DEFAULTS = DEFAULTS
 
 function Keybinds.getKeyName(keyCode: Enum.KeyCode): string

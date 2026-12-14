@@ -14,28 +14,14 @@
 -- Module definition & state
 -----------------------------------
 
-local GunService = {}
+local GunAttachments = {}
 
 -----------------------------------
 -- Helper functions
 -----------------------------------
 
-local function changeFiringMode() end
-
-local function updateAmmo() end
-
-local function reload() end
-
-local function updateState() end
-
-local function updateAttributes() end
-
 -----------------------------------
 -- Public functions
 -----------------------------------
 
-function GunService.onStart() end
-
-function GunService.getState() end
-
-return GunService
+return GunAttachments

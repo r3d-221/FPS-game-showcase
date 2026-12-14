@@ -21,6 +21,15 @@
         "Reload": {
           "$className": "RemoteEvent"
         },
+        "SwapTo": {
+          "$className": "RemoteEvent"
+        },
+        "Equip": {
+          "$className": "RemoteFunction"
+        },
+        "Unequip": {
+          "$className": "RemoteFunction"
+        },
         "ClientLoaded": {
           "$className": "RemoteEvent"
         },

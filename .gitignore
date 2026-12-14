@@ -9,3 +9,4 @@ sourcemap.json
 Packages/
 ServerPackages/
 wally.lock
+.vscode/

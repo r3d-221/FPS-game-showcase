@@ -29,7 +29,7 @@ local DEFAULT: PlayerData = {
 	level = 0,
 	xp = 0,
 	equipped = {
-		primary = nil,
+		primary = "handGun",
 		secondary = nil,
 	},
 	stats = {
@@ -43,7 +43,9 @@ local DEFAULT: PlayerData = {
 		values = {},
 		keybinds = {},
 	},
-	obtainedGuns = {},
+	obtainedGuns = {
+		handGun = { level = 1, exp = 0, attachments = {} },
+	},
 	obtainedAttachments = {},
 }
 

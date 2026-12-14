@@ -6,6 +6,8 @@ export type GunType = "Pistol" | "Sniper" | "Shotgun" | "SMG"
 export type GunAttachmentType = "Optic" | "Barrel" | "Muzzle" | "Grip" | "Magazine"
 export type FiringMode = "Single" | "Burst" | "Auto" | "Spread"
 export type HitboxType = "Raycast" | "Projectile"
+export type GunAnimationType = "idle" | "reload" | "swapIn" | "swapOut" | "fire" | "aim"
+export type GunSlot = "primary" | "secondary"
 export type Hitbox = {}
 
 -- values that can be changed when using attachments
@@ -13,7 +15,7 @@ export type GunAttributes = {
 	damage: number,
 	range: number,
 	magSize: number,
-	reserveAmmo: number,
+	maxReserve: number, -- max reserve ammo
 	recoil: number,
 	spread: number,
 	fireRate: number,
@@ -29,9 +31,11 @@ export type GunConfig = {
 	id: string,
 	name: string,
 	type: GunType,
-	mode: { FiringMode },
+	modes: { FiringMode },
 	baseAttributes: GunAttributes,
 	headshotMulti: number,
+	pellets: number,
+	animations: { [GunAnimationType]: string },
 }
 
 -- frequently changing values
@@ -39,10 +43,10 @@ export type GunState = {
 	id: string,
 	currentMode: FiringMode,
 	ammoInMag: number,
-	reserveAmmo: number,
+	reserveAmmo: number, -- currently in reserve
 	lastFireTime: number,
-	isReloading: boolean,
 	attachments: { [GunAttachmentType]: string? },
+	slot: GunSlot,
 }
 
 export type GunAttachmentConfig = {
@@ -56,11 +60,11 @@ export type ObtainedGuns = {
 	[string]: {
 		level: number,
 		exp: number,
-		attachments: { [GunAttachmentType]: string? },
+		attachments: { [GunAttachmentType]: string? }, -- the attachments this perticular gun has
 	},
 }
 
-export type ObtainedAttachments = { [string]: boolean }
+export type ObtainedAttachments = { [string]: boolean } -- all unlocked attachments the player has
 
 export type Equipped = {
 	primary: string?,

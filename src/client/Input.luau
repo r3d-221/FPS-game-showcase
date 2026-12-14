@@ -37,13 +37,13 @@ local actions: { [ActionName]: InputAction } = {}
 
 local function getAction(name: ActionName): InputAction
 	local action = actions[name]
-	assert(action, `[Input] unknown action "{name}" (call Input.onStart first)`)
+	assert(action, "[Input] unknown action " .. name .. " call Input.onStart first")
 	return action
 end
 
 local function getBinding(name: ActionName, bindingName: string): InputBinding
 	local binding = getAction(name):FindFirstChild(bindingName)
-	assert(binding and binding:IsA("InputBinding"), `[Input] {name} has no {bindingName} binding`)
+	assert(binding and binding:IsA("InputBinding"), "[Input] " .. name .. " has no " .. bindingName .. " binding")
 	return binding
 end
 
