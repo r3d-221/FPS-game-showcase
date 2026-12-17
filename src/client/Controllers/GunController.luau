@@ -142,6 +142,12 @@ function GunController.onStart()
 		end
 	end)
 
+	Input.onPressed("SwitchMode", function()
+		if current then
+			Gun.switchMode(current)
+		end
+	end)
+
 	-- calls on every sync but retuns if a gun is already equipped
 	PlayerManager.onChange(function(data)
 		if data.equipped.primary == lastPrimary then

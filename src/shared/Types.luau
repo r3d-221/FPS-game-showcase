@@ -4,7 +4,7 @@ local Types = {}
 
 export type GunType = "Pistol" | "Sniper" | "Shotgun" | "SMG"
 export type GunAttachmentType = "Optic" | "Barrel" | "Muzzle" | "Grip" | "Magazine"
-export type FiringMode = "Single" | "Burst" | "Auto" | "Spread"
+export type FiringMode = "Single" | "Burst" | "Auto"
 export type HitboxType = "Raycast" | "Projectile"
 export type GunAnimationType = "idle" | "reload" | "swapIn" | "swapOut" | "fire" | "aim"
 export type GunSlot = "primary" | "secondary"

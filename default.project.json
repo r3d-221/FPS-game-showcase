@@ -24,6 +24,9 @@
         "Reload": {
           "$className": "RemoteEvent"
         },
+        "ChangeMode": {
+          "$className": "RemoteEvent"
+        },
         "SwapTo": {
           "$className": "RemoteEvent"
         },

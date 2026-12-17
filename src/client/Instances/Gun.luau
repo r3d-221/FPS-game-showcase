@@ -11,6 +11,7 @@ local Types = require(ReplicatedStorage.Shared.Types)
 
 local Reload = ReplicatedStorage.Remotes.Reload
 local Fire = ReplicatedStorage.Remotes.Fire
+local ChangeMode = ReplicatedStorage.Remotes.ChangeMode
 
 -- Types
 export type InstanceState = "idle" | "firing" | "reloading" | "swapping" | "disabled"
@@ -41,6 +42,7 @@ type Properties = {
 	instanceState: InstanceState,
 	stateChanged: Signal.Signal<InstanceState>,
 	swapRequested: Signal.Signal<GunSlot>,
+	modeChanged: Signal.Signal<FiringMode>,
 	onDestroyed: Signal.Signal<()>,
 	isAiming: boolean,
 	isSprinting: boolean,
@@ -186,6 +188,7 @@ function Gun.new(model: Model, config: GunConfig, gunState: GunState, owner: Pla
 
 	self.janitor = Janitor.new()
 	self.stateJanitor = Janitor.new()
+	self.modeChanged = Signal.new()
 	self.model = model
 	self.owner = owner
 	self.config = config
@@ -230,6 +233,7 @@ function Gun.new(model: Model, config: GunConfig, gunState: GunState, owner: Pla
 	self.janitor:Add(self.swapRequested, "Destroy")
 	self.janitor:Add(self.onDestroyed, "Destroy")
 
+	self.janitor:Add(self.modeChanged, "Destroy")
 	self.janitor:Add(self.stateJanitor, "Destroy")
 	self.janitor:Add(
 		ownerHumanoid.Died:Once(function()
@@ -307,6 +311,21 @@ function Gun.setDisabled(self: Gun, value: boolean)
 	elseif self.instanceState == "disabled" then
 		Gun.transition(self, "idle")
 	end
+end
+
+function Gun.switchMode(self: Gun): boolean
+	local modes = self.config.modes
+	if self.instanceState ~= "idle" or #modes <= 1 then
+		return false
+	end
+
+	local index = table.find(modes, self.gunState.currentMode) or 0
+	local nextMode: FiringMode = modes[index % #modes + 1]
+
+	self.gunState.currentMode = nextMode
+	ChangeMode:FireServer(nextMode)
+	self.modeChanged:Fire(nextMode)
+	return true
 end
 
 -----------------------------------

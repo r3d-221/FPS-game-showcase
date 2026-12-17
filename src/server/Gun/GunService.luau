@@ -15,7 +15,8 @@ local PlayerService = require(ServerScriptService.Server.Player.PlayerService)
 
 local Reload = ReplicatedStorage.Remotes.Reload
 local Fire = ReplicatedStorage.Remotes.Fire
-local AmmoSync = ReplicatedStorage.Remotes.AmmoSync -- new RemoteEvent
+local AmmoSync = ReplicatedStorage.Remotes.AmmoSync
+local ChangeMode = ReplicatedStorage.Remotes.ChangeMode
 
 -- Types
 type PlayerData = Types.PlayerData
@@ -23,6 +24,7 @@ type GunState = Types.GunState
 type GunConfig = Types.GunConfig
 type GunAttributes = Types.GunAttributes
 type GunSlot = Types.GunSlot
+type FiringMode = Types.FiringMode
 
 export type GunData = {
 	state: GunState,
@@ -189,6 +191,18 @@ local function onFire(player: Player, origin: unknown, directions: unknown)
 	end
 end
 
+local function onChangeMode(player: Player, mode: unknown)
+	local loadout, gunData = getActiveLoadout(player)
+	if not loadout or not gunData or loadout.reloadThread or typeof(mode) ~= "string" then
+		return
+	end
+
+	-- checks if the mode exist in the gun
+	if table.find(gunData.config.modes :: { FiringMode }, mode) then
+		gunData.state.currentMode = mode :: FiringMode
+	end
+end
+
 local function clear(player: Player)
 	local loadout = loadouts[player]
 	if loadout then
@@ -204,6 +218,7 @@ end
 function GunService.onStart()
 	Reload.OnServerEvent:Connect(onReload)
 	Fire.OnServerEvent:Connect(onFire)
+	ChangeMode.OnServerEvent:Connect(onChangeMode)
 
 	local function track(player: Player)
 		-- ammo resets on respawn
